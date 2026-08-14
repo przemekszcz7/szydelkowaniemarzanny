@@ -37,6 +37,8 @@
 
       html {
         scroll-behavior: smooth;
+        text-size-adjust: 100%;
+        -webkit-text-size-adjust: 100%;
       }
 
       body {
@@ -46,12 +48,15 @@
         background: var(--cream);
         overflow-x: hidden;
         -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        text-rendering: optimizeLegibility;
       }
 
       img {
         max-width: 100%;
         height: auto;
         display: block;
+        content-visibility: auto;
       }
 
       a {
@@ -63,6 +68,13 @@
         position: relative;
         padding: 96px 6vw;
         overflow: hidden;
+        content-visibility: auto;
+        contain-intrinsic-size: 1px 700px;
+      }
+
+      #hero {
+        content-visibility: visible;
+        contain-intrinsic-size: none;
       }
 
       @media (max-width: 768px) {
@@ -84,6 +96,7 @@
         opacity: 0.4;
         background-image: radial-gradient(circle, rgba(214,138,118,0.08) 1.5px, transparent 1.5px);
         background-size: 24px 24px;
+        transform: translateZ(0);
       }
 
       .bg-texture-blush {
@@ -98,38 +111,54 @@
         opacity: 0.35;
         background-image: radial-gradient(circle, rgba(143,163,131,0.08) 1.5px, transparent 1.5px);
         background-size: 24px 24px;
+        transform: translateZ(0);
       }
 
-      /* Soft Blob Drift Animations */
+      /* Soft Blob Drift Animations (GPU accelerated) */
       @keyframes softDrift {
-        0% { transform: translate(0, 0) scale(1); }
-        50% { transform: translate(12px, -10px) scale(1.04); }
-        100% { transform: translate(-8px, 8px) scale(0.98); }
+        0% { transform: translate3d(0, 0, 0) scale(1); }
+        50% { transform: translate3d(12px, -10px, 0) scale(1.04); }
+        100% { transform: translate3d(-8px, 8px, 0) scale(0.98); }
       }
 
       .soft-blob {
         animation: softDrift 8s ease-in-out infinite alternate;
+        will-change: transform;
+        transform: translate3d(0, 0, 0);
+        backface-visibility: hidden;
+      }
+
+      @media (max-width: 768px) {
+        /* On mobile, pause infinite drift loop to prevent continuous GPU composite/paint drain */
+        .soft-blob {
+          animation: none;
+          will-change: auto;
+        }
       }
 
       /* Transitions & Animations */
       @media (prefers-reduced-motion: no-preference) {
         .fade-up {
           opacity: 0;
-          transform: translateY(14px);
-          transition: opacity 0.9s ease, transform 0.9s ease;
+          transform: translate3d(0, 14px, 0);
+          transition: opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1), transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+          backface-visibility: hidden;
+          -webkit-backface-visibility: hidden;
         }
         .fade-up.is-visible {
           opacity: 1;
-          transform: translateY(0);
+          transform: translate3d(0, 0, 0);
         }
         .stagger-item {
           opacity: 0;
-          transform: translateY(14px);
-          transition: opacity 0.9s ease, transform 0.9s ease;
+          transform: translate3d(0, 14px, 0);
+          transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1), transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+          backface-visibility: hidden;
+          -webkit-backface-visibility: hidden;
         }
         .stagger-item.is-visible {
           opacity: 1;
-          transform: translateY(0);
+          transform: translate3d(0, 0, 0);
         }
       }
 
@@ -140,6 +169,7 @@
         .fade-up, .stagger-item {
           opacity: 1;
           transform: none;
+          transition: none;
         }
       }
 
@@ -154,7 +184,13 @@
         backdrop-filter: blur(14px);
         -webkit-backdrop-filter: blur(14px);
         border-bottom: 1px solid rgba(214, 138, 118, 0.3);
-        transition: box-shadow 0.3s ease;
+        transform: translateZ(0);
+        -webkit-transform: translateZ(0);
+        transition: box-shadow 0.25s ease;
+      }
+
+      nav.nav-scrolled {
+        box-shadow: 0 2px 16px rgba(74, 53, 39, 0.1);
       }
 
       .nav-container {
@@ -179,6 +215,7 @@
         border-radius: 50%;
         border: 2px solid var(--terracotta);
         object-fit: cover;
+        aspect-ratio: 1 / 1;
       }
 
       .nav-title-group {
@@ -799,7 +836,10 @@
         display: block;
         border-radius: 18px;
         filter: saturate(1.06) contrast(1.02);
-        transition: transform 0.45s ease;
+        transform: translate3d(0, 0, 0);
+        backface-visibility: hidden;
+        -webkit-backface-visibility: hidden;
+        transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
       }
 
       .gallery-item-overlay {
@@ -808,12 +848,13 @@
         background: rgba(214, 138, 118, 0.2);
         border-radius: 18px;
         opacity: 0;
-        transition: opacity 0.4s ease;
+        transition: opacity 0.3s ease;
         pointer-events: none;
+        transform: translateZ(0);
       }
 
       .gallery-item:hover img {
-        transform: scale(1.05);
+        transform: scale(1.04) translate3d(0, 0, 0);
       }
 
       .gallery-item:hover .gallery-item-overlay {
@@ -1164,7 +1205,7 @@
     <nav id="navbar">
       <div class="nav-container">
         <a href="#hero" class="nav-brand" id="nav-brand-link">
-          <img src="https://i.ibb.co/B2KT8bwy/294700670-545433563947514-2584105236814217255-n.jpg" alt="Logo Szydełkowanie z Pasją Marzanny" class="nav-logo-img" />
+          <img src="https://i.ibb.co/B2KT8bwy/294700670-545433563947514-2584105236814217255-n.jpg" alt="Logo Szydełkowanie z Pasją Marzanny" class="nav-logo-img" width="38" height="38" decoding="async" fetchpriority="high" />
           <div class="nav-title-group">
             <span class="nav-title">Szydełkowanie z Pasją</span>
             <span class="nav-signature">Marzanny</span>
@@ -1214,7 +1255,7 @@
         <div class="hero-blob soft-blob"></div>
 
         <div class="hero-content fade-up" id="hero-content-block">
-          <img src="https://i.ibb.co/B2KT8bwy/294700670-545433563947514-2584105236814217255-n.jpg" alt="Awatary Szydełkowanie z Pasją" class="hero-badge" />
+          <img src="https://i.ibb.co/B2KT8bwy/294700670-545433563947514-2584105236814217255-n.jpg" alt="Awatary Szydełkowanie z Pasją" class="hero-badge" width="54" height="54" decoding="async" fetchpriority="high" />
 
           <!-- Chain-stitch loop SVG ornament (small) -->
           <svg width="90" height="16" viewBox="0 0 90 16" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#d68a76" stroke-width="1.4" style="margin: 16px 0 10px 0; display: block;">
@@ -1350,7 +1391,7 @@
           <!-- Right Column: Visual Photo Card -->
           <div class="omnie-visual fade-up" id="omnie-visual-block">
             <div class="omnie-photo-frame">
-              <img src="https://i.ibb.co/fdRzbBj1/571143900-1322418226249040-4901059860418375620-n.jpg" alt="Rękodzieło szydełkowe Marzanny — detal pracy" loading="lazy" />
+              <img src="https://i.ibb.co/fdRzbBj1/571143900-1322418226249040-4901059860418375620-n.jpg" alt="Rękodzieło szydełkowe Marzanny — detal pracy" loading="lazy" decoding="async" />
             </div>
             <div class="omnie-caption-card" id="omnie-caption-badge">
               <span class="caption-name">Marzanna</span>
@@ -1478,97 +1519,97 @@
           <div class="gallery-grid" data-stagger id="gallery-photo-grid">
             <!-- Ph1 -->
             <div class="gallery-item item-1 stagger-item" id="gallery-photo-1">
-              <img src="https://i.ibb.co/fdRzbBj1/571143900-1322418226249040-4901059860418375620-n.jpg" alt="Rękodzieło szydełkowe — realizacja 1" loading="lazy" />
+              <img src="https://i.ibb.co/fdRzbBj1/571143900-1322418226249040-4901059860418375620-n.jpg" alt="Rękodzieło szydełkowe — realizacja 1" loading="lazy" decoding="async" />
               <div class="gallery-item-overlay"></div>
             </div>
 
             <!-- Ph2 -->
             <div class="gallery-item item-2 stagger-item" id="gallery-photo-2">
-              <img src="https://i.ibb.co/60MYQ0WJ/574322695-1322418372915692-752461977092120177-n.jpg" alt="Rękodzieło szydełkowe — realizacja 2" loading="lazy" />
+              <img src="https://i.ibb.co/60MYQ0WJ/574322695-1322418372915692-752461977092120177-n.jpg" alt="Rękodzieło szydełkowe — realizacja 2" loading="lazy" decoding="async" />
               <div class="gallery-item-overlay"></div>
             </div>
 
             <!-- Ph3 -->
             <div class="gallery-item item-3 stagger-item" id="gallery-photo-3">
-              <img src="https://i.ibb.co/0pJ4czJ8/644901317-1422925076198354-1589008840567526344-n.jpg" alt="Rękodzieło szydełkowe — realizacja 3" loading="lazy" />
+              <img src="https://i.ibb.co/0pJ4czJ8/644901317-1422925076198354-1589008840567526344-n.jpg" alt="Rękodzieło szydełkowe — realizacja 3" loading="lazy" decoding="async" />
               <div class="gallery-item-overlay"></div>
             </div>
 
             <!-- Ph4 -->
             <div class="gallery-item item-4 stagger-item" id="gallery-photo-4">
-              <img src="https://i.ibb.co/390bn7WF/644849588-1422925682864960-4044463700838223944-n.jpg" alt="Rękodzieło szydełkowe — realizacja 4" loading="lazy" />
+              <img src="https://i.ibb.co/390bn7WF/644849588-1422925682864960-4044463700838223944-n.jpg" alt="Rękodzieło szydełkowe — realizacja 4" loading="lazy" decoding="async" />
               <div class="gallery-item-overlay"></div>
             </div>
 
             <!-- Ph5 -->
             <div class="gallery-item item-5 stagger-item" id="gallery-photo-5">
-              <img src="https://i.ibb.co/vCYLYX6T/644675129-1422925769531618-9202215689658768342-n.jpg" alt="Rękodzieło szydełkowe — realizacja 5" loading="lazy" />
+              <img src="https://i.ibb.co/vCYLYX6T/644675129-1422925769531618-9202215689658768342-n.jpg" alt="Rękodzieło szydełkowe — realizacja 5" loading="lazy" decoding="async" />
               <div class="gallery-item-overlay"></div>
             </div>
 
             <!-- Ph6 -->
             <div class="gallery-item item-6 stagger-item" id="gallery-photo-6">
-              <img src="https://i.ibb.co/d09sF0jQ/644925885-1422926232864905-8450081582675192348-n.jpg" alt="Rękodzieło szydełkowe — realizacja 6" loading="lazy" />
+              <img src="https://i.ibb.co/d09sF0jQ/644925885-1422926232864905-8450081582675192348-n.jpg" alt="Rękodzieło szydełkowe — realizacja 6" loading="lazy" decoding="async" />
               <div class="gallery-item-overlay"></div>
             </div>
 
             <!-- Ph7 -->
             <div class="gallery-item item-7 stagger-item" id="gallery-photo-7">
-              <img src="https://i.ibb.co/VWWbrKYx/648846837-1427139195776942-7273515425192040832-n.jpg" alt="Rękodzieło szydełkowe — realizacja 7" loading="lazy" />
+              <img src="https://i.ibb.co/VWWbrKYx/648846837-1427139195776942-7273515425192040832-n.jpg" alt="Rękodzieło szydełkowe — realizacja 7" loading="lazy" decoding="async" />
               <div class="gallery-item-overlay"></div>
             </div>
 
             <!-- Ph8 -->
             <div class="gallery-item item-8 stagger-item" id="gallery-photo-8">
-              <img src="https://i.ibb.co/fGTGHm4v/648912703-1427139255776936-4149212335719221702-n.jpg" alt="Rękodzieło szydełkowe — realizacja 8" loading="lazy" />
+              <img src="https://i.ibb.co/fGTGHm4v/648912703-1427139255776936-4149212335719221702-n.jpg" alt="Rękodzieło szydełkowe — realizacja 8" loading="lazy" decoding="async" />
               <div class="gallery-item-overlay"></div>
             </div>
 
             <!-- Ph9 -->
             <div class="gallery-item item-9 stagger-item" id="gallery-photo-9">
-              <img src="https://i.ibb.co/TDHMPwWB/649113320-1427139319110263-4026334715015071835-n.jpg" alt="Rękodzieło szydełkowe — realizacja 9" loading="lazy" />
+              <img src="https://i.ibb.co/TDHMPwWB/649113320-1427139319110263-4026334715015071835-n.jpg" alt="Rękodzieło szydełkowe — realizacja 9" loading="lazy" decoding="async" />
               <div class="gallery-item-overlay"></div>
             </div>
 
             <!-- Ph10 -->
             <div class="gallery-item item-10 stagger-item" id="gallery-photo-10">
-              <img src="https://i.ibb.co/Txp2BWxm/649112525-1427139372443591-2270281785178126874-n.jpg" alt="Rękodzieło szydełkowe — realizacja 10" loading="lazy" />
+              <img src="https://i.ibb.co/Txp2BWxm/649112525-1427139372443591-2270281785178126874-n.jpg" alt="Rękodzieło szydełkowe — realizacja 10" loading="lazy" decoding="async" />
               <div class="gallery-item-overlay"></div>
             </div>
 
             <!-- Ph11 -->
             <div class="gallery-item item-11 stagger-item" id="gallery-photo-11">
-              <img src="https://i.ibb.co/BHQ4X38c/653703042-1434824138341781-6162951123081121442-n.jpg" alt="Rękodzieło szydełkowe — realizacja 11" loading="lazy" />
+              <img src="https://i.ibb.co/BHQ4X38c/653703042-1434824138341781-6162951123081121442-n.jpg" alt="Rękodzieło szydełkowe — realizacja 11" loading="lazy" decoding="async" />
               <div class="gallery-item-overlay"></div>
             </div>
 
             <!-- Ph12 -->
             <div class="gallery-item item-12 stagger-item" id="gallery-photo-12">
-              <img src="https://i.ibb.co/nsnGJhnN/653709467-1434824358341759-6133813742237679802-n.jpg" alt="Rękodzieło szydełkowe — realizacja 12" loading="lazy" />
+              <img src="https://i.ibb.co/nsnGJhnN/653709467-1434824358341759-6133813742237679802-n.jpg" alt="Rękodzieło szydełkowe — realizacja 12" loading="lazy" decoding="async" />
               <div class="gallery-item-overlay"></div>
             </div>
 
             <!-- Ph13 -->
             <div class="gallery-item item-13 stagger-item" id="gallery-photo-13">
-              <img src="https://i.ibb.co/8Lc0xSPr/652349058-1434824975008364-6122864333490860896-n.jpg" alt="Rękodzieło szydełkowe — realizacja 13" loading="lazy" />
+              <img src="https://i.ibb.co/8Lc0xSPr/652349058-1434824975008364-6122864333490860896-n.jpg" alt="Rękodzieło szydełkowe — realizacja 13" loading="lazy" decoding="async" />
               <div class="gallery-item-overlay"></div>
             </div>
 
             <!-- Ph14 -->
             <div class="gallery-item item-14 stagger-item" id="gallery-photo-14">
-              <img src="https://i.ibb.co/ZRCN1rSJ/653700926-1434825088341686-1078605900404624274-n.jpg" alt="Rękodzieło szydełkowe — realizacja 14" loading="lazy" />
+              <img src="https://i.ibb.co/ZRCN1rSJ/653700926-1434825088341686-1078605900404624274-n.jpg" alt="Rękodzieło szydełkowe — realizacja 14" loading="lazy" decoding="async" />
               <div class="gallery-item-overlay"></div>
             </div>
 
             <!-- Ph15 -->
             <div class="gallery-item item-15 stagger-item" id="gallery-photo-15">
-              <img src="https://i.ibb.co/rTdCpKL/653714175-1434825201675008-4068324551579612511-n.jpg" alt="Rękodzieło szydełkowe — realizacja 15" loading="lazy" />
+              <img src="https://i.ibb.co/rTdCpKL/653714175-1434825201675008-4068324551579612511-n.jpg" alt="Rękodzieło szydełkowe — realizacja 15" loading="lazy" decoding="async" />
               <div class="gallery-item-overlay"></div>
             </div>
 
             <!-- Ph16 -->
             <div class="gallery-item item-16 stagger-item" id="gallery-photo-16">
-              <img src="https://i.ibb.co/ZpRVm8b7/682076374-1465860008571527-6428923764160503851-n.jpg" alt="Rękodzieło szydełkowe — realizacja 16" loading="lazy" />
+              <img src="https://i.ibb.co/ZpRVm8b7/682076374-1465860008571527-6428923764160503851-n.jpg" alt="Rękodzieło szydełkowe — realizacja 16" loading="lazy" decoding="async" />
               <div class="gallery-item-overlay"></div>
             </div>
           </div>
@@ -1632,7 +1673,7 @@
         </div>
 
         <div class="contact-card fade-up" id="contact-info-card">
-          <img src="https://i.ibb.co/B2KT8bwy/294700670-545433563947514-2584105236814217255-n.jpg" alt="Awatary Szydełkowanie z Pasją Marzanny" class="contact-avatar" />
+          <img src="https://i.ibb.co/B2KT8bwy/294700670-545433563947514-2584105236814217255-n.jpg" alt="Awatary Szydełkowanie z Pasją Marzanny" class="contact-avatar" width="68" height="68" loading="lazy" decoding="async" />
 
           <span class="contact-name">Szydełkowanie z Pasją</span>
           <span class="contact-signature">Marzanny</span>
@@ -1673,7 +1714,7 @@
       <div class="footer-main">
         <!-- Left Column: Brand & Location -->
         <div id="footer-col-left">
-          <img src="https://i.ibb.co/B2KT8bwy/294700670-545433563947514-2584105236814217255-n.jpg" alt="Logo Szydełkowanie z Pasją" class="footer-avatar" />
+          <img src="https://i.ibb.co/B2KT8bwy/294700670-545433563947514-2584105236814217255-n.jpg" alt="Logo Szydełkowanie z Pasją" class="footer-avatar" width="46" height="46" loading="lazy" decoding="async" />
           <span class="footer-brand-title">Szydełkowanie z Pasją</span>
           <span class="footer-signature">Marzanny</span>
           <span class="footer-loc">Radomsko, woj. łódzkie</span>
@@ -1701,41 +1742,52 @@
     <!-- VANILLA JAVASCRIPT -->
     <script>
       (function() {
-        // IntersectionObserver for single elements fade-up
+        // Optimized IntersectionObserver for single elements fade-up
         var observer = new IntersectionObserver(function(entries) {
           entries.forEach(function(entry) {
             if (!entry.isIntersecting) return;
             entry.target.classList.add('is-visible');
             observer.unobserve(entry.target);
           });
-        }, { threshold: 0.12 });
+        }, { threshold: 0.08, rootMargin: '50px 0px -20px 0px' });
 
         document.querySelectorAll('.fade-up').forEach(function(el) {
           observer.observe(el);
         });
 
-        // IntersectionObserver for staggered item containers
+        // Optimized IntersectionObserver for staggered item containers
         var staggerObserver = new IntersectionObserver(function(entries) {
           entries.forEach(function(entry) {
             if (!entry.isIntersecting) return;
             var items = entry.target.querySelectorAll('.stagger-item');
             items.forEach(function(item, index) {
-              item.style.transitionDelay = (index * 0.09) + 's';
+              item.style.transitionDelay = (index * 0.05) + 's';
               item.classList.add('is-visible');
             });
             staggerObserver.unobserve(entry.target);
           });
-        }, { threshold: 0.1 });
+        }, { threshold: 0.05, rootMargin: '60px 0px -20px 0px' });
 
         document.querySelectorAll('[data-stagger]').forEach(function(el) {
           staggerObserver.observe(el);
         });
 
-        // Navbar shadow on scroll
+        // RequestAnimationFrame throttled navbar shadow class toggle
         var navbar = document.querySelector('nav');
         if (navbar) {
+          var ticking = false;
           window.addEventListener('scroll', function() {
-            navbar.style.boxShadow = window.scrollY > 40 ? '0 2px 16px rgba(74,53,39,0.1)' : 'none';
+            if (!ticking) {
+              window.requestAnimationFrame(function() {
+                if (window.scrollY > 30) {
+                  navbar.classList.add('nav-scrolled');
+                } else {
+                  navbar.classList.remove('nav-scrolled');
+                }
+                ticking = false;
+              });
+              ticking = true;
+            }
           }, { passive: true });
         }
 
