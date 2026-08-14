@@ -1,0 +1,1782 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Szydełkowanie z Pasją Marzanny — Rękodzieło z Radomska</title>
+    <meta name="description" content="Ręcznie wykonane prace szydełkowe Marzanny z Radomska (woj. łódzkie). Dodatki, ozdoby i projekty indywidualne tworzone z miłości do rzemiosła." />
+    <meta property="og:title" content="Szydełkowanie z Pasją Marzanny — Rękodzieło z Radomska" />
+    <meta property="og:description" content="Ręcznie wykonane prace szydełkowe tworzone z miłości do rzemiosła — każdy ścieg ma znaczenie, każdy projekt ma duszę." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://i.ibb.co/d09sF0jQ/644925885-1422926232864905-8450081582675192348-n.jpg" />
+    <link rel="icon" type="image/jpeg" href="https://i.ibb.co/B2KT8bwy/294700670-545433563947514-2584105236814217255-n.jpg" />
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Nunito:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600;1,700&display=swap" rel="stylesheet">
+
+    <style>
+      :root {
+        --brown: #4a3527;
+        --cream: #faf3e8;
+        --blush: #fdf9f4;
+        --terracotta: #d68a76;
+        --terracotta-dark: #c07460;
+        --rose: #c98a94;
+        --sage: #8fa383;
+        --text-dark: #4a3527;
+        --text-muted: #5a4a3a;
+      }
+
+      *, *::before, *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: 'Nunito', sans-serif;
+        font-weight: 300;
+        color: var(--text-dark);
+        background: var(--cream);
+        overflow-x: hidden;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      section {
+        position: relative;
+        padding: 96px 6vw;
+        overflow: hidden;
+      }
+
+      @media (max-width: 768px) {
+        section {
+          padding: 64px 20px;
+        }
+      }
+
+      /* Texture Overlays */
+      .bg-texture-cream {
+        position: relative;
+        background-color: var(--cream);
+      }
+      .bg-texture-cream::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        opacity: 0.4;
+        background-image: radial-gradient(circle, rgba(214,138,118,0.08) 1.5px, transparent 1.5px);
+        background-size: 24px 24px;
+      }
+
+      .bg-texture-blush {
+        position: relative;
+        background-color: var(--blush);
+      }
+      .bg-texture-blush::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        opacity: 0.35;
+        background-image: radial-gradient(circle, rgba(143,163,131,0.08) 1.5px, transparent 1.5px);
+        background-size: 24px 24px;
+      }
+
+      /* Soft Blob Drift Animations */
+      @keyframes softDrift {
+        0% { transform: translate(0, 0) scale(1); }
+        50% { transform: translate(12px, -10px) scale(1.04); }
+        100% { transform: translate(-8px, 8px) scale(0.98); }
+      }
+
+      .soft-blob {
+        animation: softDrift 8s ease-in-out infinite alternate;
+      }
+
+      /* Transitions & Animations */
+      @media (prefers-reduced-motion: no-preference) {
+        .fade-up {
+          opacity: 0;
+          transform: translateY(14px);
+          transition: opacity 0.9s ease, transform 0.9s ease;
+        }
+        .fade-up.is-visible {
+          opacity: 1;
+          transform: translateY(0);
+        }
+        .stagger-item {
+          opacity: 0;
+          transform: translateY(14px);
+          transition: opacity 0.9s ease, transform 0.9s ease;
+        }
+        .stagger-item.is-visible {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .soft-blob {
+          animation: none;
+        }
+        .fade-up, .stagger-item {
+          opacity: 1;
+          transform: none;
+        }
+      }
+
+      /* NAVBAR */
+      nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 100;
+        background: rgba(250, 243, 232, 0.95);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border-bottom: 1px solid rgba(214, 138, 118, 0.3);
+        transition: box-shadow 0.3s ease;
+      }
+
+      .nav-container {
+        max-width: 1320px;
+        margin: 0 auto;
+        padding: 14px 6vw;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .nav-brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        text-decoration: none;
+      }
+
+      .nav-logo-img {
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        border: 2px solid var(--terracotta);
+        object-fit: cover;
+      }
+
+      .nav-title-group {
+        display: flex;
+        align-items: baseline;
+        gap: 6px;
+        flex-wrap: wrap;
+      }
+
+      .nav-title {
+        font-family: 'Fraunces', serif;
+        font-weight: 600;
+        font-style: italic;
+        color: var(--brown);
+        font-size: 1.15rem;
+        line-height: 1;
+      }
+
+      .nav-signature {
+        font-family: 'Caveat', cursive;
+        font-weight: 600;
+        color: var(--terracotta);
+        font-size: 1.35rem;
+        line-height: 1;
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 28px;
+        list-style: none;
+      }
+
+      .nav-link {
+        font-family: 'Nunito', sans-serif;
+        font-weight: 600;
+        color: var(--brown);
+        font-size: 0.75rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        position: relative;
+        padding: 6px 0;
+        transition: color 0.2s ease;
+      }
+
+      .nav-link::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 2px;
+        background: var(--terracotta);
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 0.2s ease;
+      }
+
+      .nav-link:hover {
+        color: var(--terracotta);
+      }
+
+      .nav-link:hover::after {
+        transform: scaleX(1);
+      }
+
+      .hamburger {
+        display: none;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        background: transparent;
+        border: none;
+        cursor: pointer;
+        padding: 6px;
+        color: var(--terracotta);
+        transition: transform 0.2s ease, color 0.2s ease;
+      }
+
+      .hamburger:hover {
+        transform: scale(1.08);
+        color: var(--terracotta-dark);
+      }
+
+      .mobile-menu {
+        position: fixed;
+        inset: 0;
+        background: rgba(250, 243, 232, 0.98);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        z-index: 200;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 28px;
+        padding: 24px;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-20px) scale(0.97);
+        transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1), transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.35s ease;
+        pointer-events: none;
+      }
+
+      .mobile-menu.is-open {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0) scale(1);
+        pointer-events: auto;
+      }
+
+      .mobile-close {
+        position: absolute;
+        top: 24px;
+        right: 24px;
+        background: transparent;
+        border: none;
+        color: var(--brown);
+        cursor: pointer;
+        padding: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: transform 0.2s ease, color 0.2s ease;
+      }
+
+      .mobile-close:hover {
+        transform: scale(1.1) rotate(90deg);
+        color: var(--terracotta);
+      }
+
+      .mobile-menu a {
+        font-family: 'Fraunces', serif;
+        font-style: italic;
+        font-weight: 600;
+        font-size: 1.8rem;
+        color: var(--brown);
+        opacity: 0;
+        transform: translateY(14px);
+        transition: opacity 0.35s ease, transform 0.35s ease, color 0.2s ease;
+      }
+
+      .mobile-menu.is-open a {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .mobile-menu.is-open a:nth-of-type(1) { transition-delay: 0.08s; }
+      .mobile-menu.is-open a:nth-of-type(2) { transition-delay: 0.14s; }
+      .mobile-menu.is-open a:nth-of-type(3) { transition-delay: 0.20s; }
+      .mobile-menu.is-open a:nth-of-type(4) { transition-delay: 0.26s; }
+
+      .mobile-menu a:hover {
+        color: var(--terracotta);
+      }
+
+      @media (max-width: 860px) {
+        .nav-links {
+          display: none;
+        }
+        .hamburger {
+          display: flex;
+        }
+      }
+
+      /* HERO SECTION */
+      #hero {
+        min-height: 100vh;
+        background-color: var(--brown);
+        display: flex;
+        align-items: center;
+        padding: 120px 6vw 60px 6vw;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .hero-bg-photo {
+        position: absolute;
+        inset: 0;
+        background-image: url('https://i.ibb.co/d09sF0jQ/644925885-1422926232864905-8450081582675192348-n.jpg');
+        background-size: cover;
+        background-position: center;
+        z-index: 1;
+      }
+
+      .hero-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to bottom, rgba(74,53,39,0.38) 0%, rgba(74,53,39,0.65) 50%, rgba(74,53,39,0.95) 100%);
+        z-index: 2;
+      }
+
+      .hero-blob {
+        position: absolute;
+        top: 12%;
+        right: 8%;
+        width: 320px;
+        height: 320px;
+        background: radial-gradient(circle, rgba(214,138,118,0.22) 0%, transparent 70%);
+        border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+        pointer-events: none;
+        filter: blur(24px);
+        z-index: 3;
+      }
+
+      .hero-content {
+        position: relative;
+        z-index: 10;
+        max-width: 740px;
+        color: var(--blush);
+      }
+
+      .hero-badge {
+        width: 54px;
+        height: 54px;
+        border-radius: 50%;
+        border: 2.5px solid var(--terracotta);
+        object-fit: cover;
+        box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+      }
+
+      .hero-eyebrow {
+        font-family: 'Nunito', sans-serif;
+        font-weight: 600;
+        color: rgba(214, 138, 118, 0.95);
+        font-size: 0.72rem;
+        letter-spacing: 0.38em;
+        text-transform: uppercase;
+        display: block;
+        margin-top: 14px;
+        margin-bottom: 12px;
+      }
+
+      .hero-h1 {
+        margin-bottom: 14px;
+      }
+
+      .hero-h1-line1 {
+        font-family: 'Fraunces', serif;
+        font-weight: 400;
+        font-style: italic;
+        color: rgba(253, 249, 244, 0.88);
+        font-size: clamp(1.6rem, 4vw, 2.6rem);
+        display: block;
+        line-height: 1.15;
+      }
+
+      .hero-h1-line2 {
+        font-family: 'Fraunces', serif;
+        font-weight: 700;
+        color: #fdf9f4;
+        font-size: clamp(2.4rem, 6.5vw, 4.8rem);
+        line-height: 1.05;
+        display: block;
+      }
+
+      .hero-tagline {
+        font-family: 'Fraunces', serif;
+        font-weight: 400;
+        font-style: italic;
+        color: rgba(253, 249, 244, 0.88);
+        font-size: clamp(1.05rem, 2.2vw, 1.25rem);
+        line-height: 1.75;
+        max-width: 560px;
+        margin-bottom: 20px;
+      }
+
+      .hero-body {
+        font-family: 'Nunito', sans-serif;
+        font-weight: 300;
+        color: rgba(253, 249, 244, 0.75);
+        font-size: 0.98rem;
+        line-height: 1.85;
+        max-width: 520px;
+        margin-bottom: 30px;
+      }
+
+      /* BUTTONS */
+      .btn-primary {
+        background-color: var(--terracotta);
+        color: var(--blush);
+        font-family: 'Nunito', sans-serif;
+        font-weight: 700;
+        font-size: 0.88rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        padding: 15px 32px;
+        border: none;
+        border-radius: 30px;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none;
+        box-shadow: 0 8px 24px rgba(214, 138, 118, 0.3);
+        transition: background-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+      }
+
+      .btn-primary:hover {
+        background-color: var(--terracotta-dark);
+        transform: scale(1.04);
+        box-shadow: 0 12px 28px rgba(192, 116, 96, 0.4);
+      }
+
+      .btn-dark {
+        background-color: var(--brown);
+        color: var(--blush);
+        font-family: 'Nunito', sans-serif;
+        font-weight: 700;
+        font-size: 0.88rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        padding: 15px 32px;
+        border: none;
+        border-radius: 30px;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none;
+        box-shadow: 0 8px 24px rgba(74, 53, 39, 0.2);
+        transition: background-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+      }
+
+      .btn-dark:hover {
+        background-color: var(--terracotta);
+        transform: scale(1.04);
+        box-shadow: 0 12px 28px rgba(214, 138, 118, 0.35);
+      }
+
+      .hero-divider-bottom {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        z-index: 15;
+      }
+
+      /* SECTION LABELS & HEADINGS */
+      .section-label-row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 16px;
+      }
+
+      .section-label-row.centered {
+        justify-content: center;
+      }
+
+      .section-label {
+        font-family: 'Nunito', sans-serif;
+        font-weight: 600;
+        color: var(--terracotta);
+        font-size: 0.72rem;
+        letter-spacing: 0.35em;
+        text-transform: uppercase;
+      }
+
+      .section-h2 {
+        font-family: 'Fraunces', serif;
+        font-weight: 700;
+        font-style: italic;
+        color: var(--brown);
+        font-size: clamp(1.8rem, 3.5vw, 2.7rem);
+        line-height: 1.3;
+        margin-bottom: 18px;
+      }
+
+      .section-h2.centered {
+        text-align: center;
+      }
+
+      .section-subtext {
+        font-family: 'Nunito', sans-serif;
+        font-weight: 300;
+        color: var(--text-muted);
+        font-size: 0.98rem;
+        line-height: 1.8;
+      }
+
+      .section-subtext.centered {
+        text-align: center;
+        max-width: 620px;
+        margin-left: auto;
+        margin-right: auto;
+        margin-bottom: 48px;
+      }
+
+      /* SECTION 2: O MNIE */
+      .omnie-grid {
+        display: grid;
+        grid-template-columns: 54% 46%;
+        gap: 60px;
+        align-items: center;
+        max-width: 1240px;
+        margin: 0 auto;
+        position: relative;
+        z-index: 2;
+      }
+
+      .omnie-blob {
+        position: absolute;
+        right: -5%;
+        top: 20%;
+        width: 340px;
+        height: 340px;
+        background: radial-gradient(circle, rgba(143,163,131,0.12) 0%, transparent 70%);
+        border-radius: 40% 60% 70% 30% / 50% 60% 40% 50%;
+        pointer-events: none;
+        z-index: 1;
+      }
+
+      .omnie-text p {
+        font-size: 1rem;
+        line-height: 2.05;
+        color: var(--brown);
+        margin-bottom: 22px;
+      }
+
+      .feature-row {
+        display: flex;
+        gap: 14px;
+        align-items: flex-start;
+        margin-bottom: 16px;
+        background: rgba(214, 138, 118, 0.07);
+        border-radius: 16px;
+        padding: 14px 18px;
+        transition: transform 0.2s ease, background-color 0.2s ease;
+      }
+
+      .feature-row:hover {
+        transform: translateX(4px);
+        background: rgba(214, 138, 118, 0.12);
+      }
+
+      .feature-icon-circle {
+        width: 38px;
+        height: 38px;
+        background: var(--terracotta);
+        border-radius: 50%;
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--blush);
+      }
+
+      .feature-headline {
+        font-family: 'Nunito', sans-serif;
+        font-weight: 700;
+        color: var(--brown);
+        font-size: 0.95rem;
+        display: block;
+        margin-bottom: 3px;
+      }
+
+      .feature-body {
+        font-family: 'Nunito', sans-serif;
+        font-weight: 300;
+        color: var(--text-muted);
+        font-size: 0.85rem;
+        line-height: 1.6;
+        display: block;
+      }
+
+      .omnie-photo-frame {
+        border-radius: 24px;
+        overflow: hidden;
+        position: relative;
+        box-shadow: 0 20px 50px rgba(74, 53, 39, 0.15);
+      }
+
+      .omnie-photo-frame img {
+        width: 100%;
+        height: 490px;
+        object-fit: cover;
+      }
+
+      .omnie-caption-card {
+        position: relative;
+        margin-top: -40px;
+        margin-left: 24px;
+        background: var(--blush);
+        border-radius: 16px;
+        padding: 16px 24px;
+        box-shadow: 0 8px 24px rgba(74, 53, 39, 0.12);
+        width: fit-content;
+        max-width: 82%;
+        z-index: 5;
+        border: 1px solid rgba(214, 138, 118, 0.2);
+      }
+
+      .caption-name {
+        font-family: 'Caveat', cursive;
+        font-weight: 700;
+        color: var(--terracotta);
+        font-size: 1.65rem;
+        display: block;
+        line-height: 1.1;
+      }
+
+      .caption-loc {
+        font-family: 'Nunito', sans-serif;
+        font-weight: 300;
+        color: var(--text-muted);
+        font-size: 0.82rem;
+        display: block;
+      }
+
+      @media (max-width: 991px) {
+        .omnie-grid {
+          grid-template-columns: 1fr;
+          gap: 48px;
+        }
+        .omnie-photo-frame img {
+          height: 380px;
+        }
+      }
+
+      /* SECTION 3: MOJE PRACE */
+      .craft-cards-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 20px;
+        max-width: 1280px;
+        margin: 0 auto;
+      }
+
+      @media (max-width: 1080px) {
+        .craft-cards-grid {
+          grid-template-columns: repeat(2, 1fr);
+          gap: 16px;
+        }
+      }
+
+      @media (max-width: 620px) {
+        .craft-cards-grid {
+          grid-template-columns: 1fr;
+          gap: 14px;
+        }
+      }
+
+      .craft-card {
+        background: var(--cream);
+        border-radius: 20px;
+        padding: 2rem 1.4rem;
+        border: 2px solid rgba(214, 138, 118, 0.15);
+        display: flex;
+        flex-direction: column;
+        transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+      }
+
+      .craft-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 14px 32px rgba(214, 138, 118, 0.18);
+        border-color: rgba(214, 138, 118, 0.4);
+      }
+
+      .craft-icon {
+        color: var(--terracotta);
+        margin-bottom: 16px;
+      }
+
+      .craft-card-headline {
+        font-family: 'Fraunces', serif;
+        font-weight: 600;
+        font-style: italic;
+        color: var(--brown);
+        font-size: 1.25rem;
+        display: block;
+        margin-bottom: 10px;
+      }
+
+      .craft-card-body {
+        font-family: 'Nunito', sans-serif;
+        font-weight: 300;
+        color: var(--text-muted);
+        font-size: 0.88rem;
+        line-height: 1.75;
+      }
+
+      .craft-bottom-note {
+        font-family: 'Fraunces', serif;
+        font-weight: 400;
+        font-style: italic;
+        color: var(--brown);
+        font-size: 1.08rem;
+        text-align: center;
+        margin-top: 44px;
+      }
+
+      /* SECTION 4: GALERIA */
+      .gallery-container {
+        max-width: 1280px;
+        margin: 0 auto;
+      }
+
+      .gallery-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        grid-auto-rows: 235px;
+        gap: 14px;
+      }
+
+      .gallery-item {
+        position: relative;
+        overflow: hidden;
+        border-radius: 18px;
+        background: var(--blush);
+      }
+
+      .gallery-item img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        border-radius: 18px;
+        filter: saturate(1.06) contrast(1.02);
+        transition: transform 0.45s ease;
+      }
+
+      .gallery-item-overlay {
+        position: absolute;
+        inset: 0;
+        background: rgba(214, 138, 118, 0.2);
+        border-radius: 18px;
+        opacity: 0;
+        transition: opacity 0.4s ease;
+        pointer-events: none;
+      }
+
+      .gallery-item:hover img {
+        transform: scale(1.05);
+      }
+
+      .gallery-item:hover .gallery-item-overlay {
+        opacity: 1;
+      }
+
+      /* Desktop Grid Layout spans */
+      @media (min-width: 992px) {
+        .item-1 { grid-column: 1 / span 2; grid-row: 1 / span 2; }
+        .item-2 { grid-column: 3; grid-row: 1; }
+        .item-3 { grid-column: 4; grid-row: 1; }
+        .item-4 { grid-column: 3; grid-row: 2; }
+        .item-5 { grid-column: 4; grid-row: 2; }
+        .item-6 { grid-column: 1; grid-row: 3; }
+        .item-7 { grid-column: 2 / span 2; grid-row: 3; }
+        .item-8 { grid-column: 4; grid-row: 3; }
+        .item-9 { grid-column: 1 / span 2; grid-row: 4; }
+        .item-10 { grid-column: 3; grid-row: 4; }
+        .item-11 { grid-column: 4; grid-row: 4; }
+        .item-12 { grid-column: 1; grid-row: 5; }
+        .item-13 { grid-column: 2 / span 2; grid-row: 5; }
+        .item-14 { grid-column: 4; grid-row: 5; }
+        .item-15 { grid-column: 1 / span 2; grid-row: 6; }
+        .item-16 { grid-column: 3 / span 2; grid-row: 6; }
+      }
+
+      /* Tablet Grid */
+      @media (min-width: 600px) and (max-width: 991px) {
+        .gallery-grid {
+          grid-template-columns: repeat(3, 1fr);
+          grid-auto-rows: 200px;
+        }
+        .gallery-item {
+          grid-column: auto !important;
+          grid-row: auto !important;
+        }
+      }
+
+      /* Mobile Grid */
+      @media (max-width: 599px) {
+        .gallery-grid {
+          grid-template-columns: repeat(2, 1fr);
+          grid-auto-rows: 170px;
+          gap: 10px;
+        }
+        .gallery-item {
+          grid-column: auto !important;
+          grid-row: auto !important;
+          border-radius: 14px;
+        }
+        .gallery-item img, .gallery-item-overlay {
+          border-radius: 14px;
+        }
+      }
+
+      .gallery-cta-wrap {
+        text-align: center;
+        margin-top: 48px;
+      }
+
+      /* SECTION 5: PASJA I RZEMIOSŁO (Dark Section) */
+      #pasja {
+        background-color: var(--brown);
+        color: var(--blush);
+        text-align: center;
+      }
+
+      .pasja-glow {
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(ellipse at 50% 50%, rgba(214, 138, 118, 0.14) 0%, transparent 60%);
+        pointer-events: none;
+      }
+
+      .pasja-blob {
+        position: absolute;
+        left: -8%;
+        bottom: -5%;
+        width: 360px;
+        height: 360px;
+        background: radial-gradient(circle, rgba(143,163,131,0.1) 0%, transparent 70%);
+        border-radius: 60% 40% 50% 50% / 40% 60% 40% 60%;
+        opacity: 0.15;
+        pointer-events: none;
+      }
+
+      .pasja-content {
+        position: relative;
+        z-index: 2;
+        max-width: 760px;
+        margin: 0 auto;
+      }
+
+      .pasja-yarn-icon {
+        color: var(--blush);
+        margin: 0 auto 20px auto;
+        display: block;
+      }
+
+      .pasja-h2 {
+        font-family: 'Fraunces', serif;
+        font-weight: 700;
+        font-style: italic;
+        color: #fdf9f4;
+        font-size: clamp(1.9rem, 4.2vw, 3rem);
+        line-height: 1.25;
+        margin-bottom: 20px;
+      }
+
+      .pasja-body {
+        font-family: 'Nunito', sans-serif;
+        font-weight: 300;
+        color: rgba(253, 249, 244, 0.82);
+        font-size: 1.05rem;
+        line-height: 2;
+        margin-bottom: 40px;
+      }
+
+      .pasja-stats {
+        display: flex;
+        justify-content: center;
+        gap: 44px;
+        margin-bottom: 40px;
+        flex-wrap: wrap;
+      }
+
+      .stat-block {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .stat-number {
+        font-family: 'Fraunces', serif;
+        font-weight: 700;
+        color: var(--terracotta);
+        font-size: 2.3rem;
+        line-height: 1;
+        margin-bottom: 6px;
+      }
+
+      .stat-label {
+        font-family: 'Nunito', sans-serif;
+        font-weight: 300;
+        color: rgba(253, 249, 244, 0.65);
+        font-size: 0.82rem;
+      }
+
+      /* SECTION 6: KONTAKT */
+      .contact-card {
+        max-width: 580px;
+        margin: 0 auto;
+        background: var(--cream);
+        border-radius: 24px;
+        padding: 2.8rem 2.2rem;
+        border: 2px solid rgba(214, 138, 118, 0.18);
+        box-shadow: 0 16px 48px rgba(74, 53, 39, 0.08);
+        text-align: center;
+      }
+
+      .contact-avatar {
+        width: 64px;
+        height: 64px;
+        border-radius: 50%;
+        border: 2.5px solid var(--terracotta);
+        object-fit: cover;
+        margin: 0 auto 16px auto;
+        display: block;
+      }
+
+      .contact-name {
+        font-family: 'Fraunces', serif;
+        font-weight: 600;
+        font-style: italic;
+        color: var(--brown);
+        font-size: 1.45rem;
+        display: block;
+        margin-bottom: 2px;
+      }
+
+      .contact-signature {
+        font-family: 'Caveat', cursive;
+        font-weight: 700;
+        color: var(--terracotta);
+        font-size: 1.85rem;
+        display: block;
+        line-height: 1.1;
+        margin-bottom: 12px;
+      }
+
+      .contact-location {
+        font-family: 'Nunito', sans-serif;
+        font-weight: 400;
+        color: var(--text-muted);
+        font-size: 0.9rem;
+        display: block;
+        margin-bottom: 24px;
+      }
+
+      .contact-desc {
+        font-family: 'Nunito', sans-serif;
+        font-weight: 300;
+        color: var(--text-muted);
+        font-size: 0.94rem;
+        line-height: 1.9;
+        margin: 20px 0;
+      }
+
+      /* FOOTER */
+      footer {
+        background-color: var(--brown);
+        color: var(--blush);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .footer-main {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 36px;
+        padding: 56px 6vw 40px 6vw;
+        max-width: 1240px;
+        margin: 0 auto;
+      }
+
+      .footer-avatar {
+        width: 46px;
+        height: 46px;
+        border-radius: 50%;
+        border: 2px solid var(--terracotta);
+        object-fit: cover;
+        margin-bottom: 12px;
+      }
+
+      .footer-brand-title {
+        font-family: 'Fraunces', serif;
+        font-weight: 600;
+        font-style: italic;
+        color: #fdf9f4;
+        font-size: 1.4rem;
+        display: block;
+        margin-bottom: 2px;
+      }
+
+      .footer-signature {
+        font-family: 'Caveat', cursive;
+        font-weight: 600;
+        color: var(--terracotta);
+        font-size: 1.55rem;
+        display: block;
+        margin-bottom: 6px;
+      }
+
+      .footer-loc {
+        font-family: 'Nunito', sans-serif;
+        font-weight: 300;
+        color: rgba(253, 249, 244, 0.45);
+        font-size: 0.82rem;
+        display: block;
+      }
+
+      .footer-label {
+        font-family: 'Nunito', sans-serif;
+        font-weight: 700;
+        color: var(--terracotta);
+        font-size: 0.68rem;
+        letter-spacing: 0.3em;
+        text-transform: uppercase;
+        display: block;
+        margin-bottom: 12px;
+      }
+
+      .footer-fb-link {
+        font-family: 'Nunito', sans-serif;
+        font-weight: 400;
+        color: rgba(253, 249, 244, 0.8);
+        font-size: 0.95rem;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        transition: color 0.2s ease;
+      }
+
+      .footer-fb-link:hover {
+        color: var(--terracotta);
+      }
+
+      .footer-note {
+        font-family: 'Nunito', sans-serif;
+        font-weight: 300;
+        color: rgba(253, 249, 244, 0.45);
+        font-size: 0.8rem;
+        display: block;
+        margin-top: 10px;
+        line-height: 1.6;
+      }
+
+      .footer-bottom {
+        border-top: 1px solid rgba(253, 249, 244, 0.1);
+        padding: 22px 6vw;
+        max-width: 1240px;
+        margin: 0 auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      .footer-copy {
+        font-family: 'Nunito', sans-serif;
+        font-weight: 300;
+        color: rgba(253, 249, 244, 0.38);
+        font-size: 0.75rem;
+      }
+
+      .footer-motto {
+        font-family: 'Fraunces', serif;
+        font-weight: 400;
+        font-style: italic;
+        color: rgba(214, 138, 118, 0.6);
+        font-size: 0.88rem;
+      }
+
+      @media (max-width: 768px) {
+        .footer-main {
+          grid-template-columns: 1fr;
+          text-align: center;
+          gap: 28px;
+        }
+        .footer-avatar {
+          margin-left: auto;
+          margin-right: auto;
+        }
+        .footer-fb-link {
+          justify-content: center;
+        }
+        .footer-bottom {
+          flex-direction: column;
+          text-align: center;
+        }
+      }
+    </style>
+  </head>
+  <body>
+
+    <!-- NAVBAR -->
+    <nav id="navbar">
+      <div class="nav-container">
+        <a href="#hero" class="nav-brand" id="nav-brand-link">
+          <img src="https://i.ibb.co/B2KT8bwy/294700670-545433563947514-2584105236814217255-n.jpg" alt="Logo Szydełkowanie z Pasją Marzanny" class="nav-logo-img" />
+          <div class="nav-title-group">
+            <span class="nav-title">Szydełkowanie z Pasją</span>
+            <span class="nav-signature">Marzanny</span>
+          </div>
+        </a>
+
+        <ul class="nav-links">
+          <li><a href="#omnie" class="nav-link" id="nav-link-omnie">O mnie</a></li>
+          <li><a href="#prace" class="nav-link" id="nav-link-prace">Prace</a></li>
+          <li><a href="#galeria" class="nav-link" id="nav-link-galeria">Galeria</a></li>
+          <li><a href="#kontakt" class="nav-link" id="nav-link-kontakt">Kontakt</a></li>
+        </ul>
+
+        <button class="hamburger" id="hamburger-btn" aria-label="Otwórz menu">
+          <!-- Lucide Menu Icon -->
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="4" x2="20" y1="12" y2="12"/>
+            <line x1="4" x2="20" y1="6" y2="6"/>
+            <line x1="4" x2="20" y1="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- MOBILE MENU OVERLAY -->
+    <div class="mobile-menu" id="mobile-menu-overlay">
+      <button class="mobile-close" id="mobile-close-btn" aria-label="Zamknij menu">
+        <!-- Lucide X Icon -->
+        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 6 6 18"/>
+          <path d="m6 6 12 12"/>
+        </svg>
+      </button>
+      <a href="#omnie" class="mobile-nav-link" id="mob-link-omnie">O mnie</a>
+      <a href="#prace" class="mobile-nav-link" id="mob-link-prace">Prace</a>
+      <a href="#galeria" class="mobile-nav-link" id="mob-link-galeria">Galeria</a>
+      <a href="#kontakt" class="mobile-nav-link" id="mob-link-kontakt">Kontakt</a>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <main>
+
+      <!-- SECTION 1: HERO -->
+      <section id="hero">
+        <div class="hero-bg-photo" id="hero-bg-photo-layer"></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-blob soft-blob"></div>
+
+        <div class="hero-content fade-up" id="hero-content-block">
+          <img src="https://i.ibb.co/B2KT8bwy/294700670-545433563947514-2584105236814217255-n.jpg" alt="Awatary Szydełkowanie z Pasją" class="hero-badge" />
+
+          <!-- Chain-stitch loop SVG ornament (small) -->
+          <svg width="90" height="16" viewBox="0 0 90 16" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#d68a76" stroke-width="1.4" style="margin: 16px 0 10px 0; display: block;">
+            <circle cx="8" cy="8" r="6"/>
+            <circle cx="22" cy="8" r="6"/>
+            <circle cx="36" cy="8" r="6"/>
+            <circle cx="50" cy="8" r="6"/>
+            <circle cx="64" cy="8" r="6"/>
+            <circle cx="78" cy="8" r="6"/>
+          </svg>
+
+          <span class="hero-eyebrow">RADOMSKO — WOJEWÓDZTWO ŁÓDZKIE</span>
+
+          <h1 class="hero-h1">
+            <span class="hero-h1-line1">Szydełkowanie</span>
+            <span class="hero-h1-line2">z Pasją Marzanny</span>
+          </h1>
+
+          <!-- Chain-stitch loop SVG ornament (small) -->
+          <svg width="90" height="16" viewBox="0 0 90 16" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#d68a76" stroke-width="1.4" style="margin: 18px 0; display: block;">
+            <circle cx="8" cy="8" r="6"/>
+            <circle cx="22" cy="8" r="6"/>
+            <circle cx="36" cy="8" r="6"/>
+            <circle cx="50" cy="8" r="6"/>
+            <circle cx="64" cy="8" r="6"/>
+            <circle cx="78" cy="8" r="6"/>
+          </svg>
+
+          <p class="hero-tagline">
+            Ręcznie wykonane prace szydełkowe tworzone z miłości do rzemiosła — każdy ścieg ma znaczenie, każdy projekt ma duszę.
+          </p>
+
+          <p class="hero-body">
+            Od Radomska w województwie łódzkim tworzę ręcznie robione dodatki, ozdoby i prace szydełkowe — każda z nich powstaje powoli, z uwagą na każdy detal.
+          </p>
+
+          <a href="https://www.facebook.com/profile.php?id=100054426267296" target="_blank" rel="noopener noreferrer" class="btn-primary" id="hero-cta-fb">
+            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+            Zobacz moje prace na Facebooku
+          </a>
+        </div>
+
+        <!-- Full-width chain-stitch SVG divider at bottom of hero -->
+        <div class="hero-divider-bottom">
+          <svg viewBox="0 0 1440 30" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" style="width:100%;height:30px;display:block" fill="none" stroke="#faf3e8" stroke-width="1.5">
+            <circle cx="20" cy="15" r="10"/><circle cx="60" cy="15" r="10"/><circle cx="100" cy="15" r="10"/><circle cx="140" cy="15" r="10"/><circle cx="180" cy="15" r="10"/><circle cx="220" cy="15" r="10"/><circle cx="260" cy="15" r="10"/><circle cx="300" cy="15" r="10"/><circle cx="340" cy="15" r="10"/><circle cx="380" cy="15" r="10"/><circle cx="420" cy="15" r="10"/><circle cx="460" cy="15" r="10"/><circle cx="500" cy="15" r="10"/><circle cx="540" cy="15" r="10"/><circle cx="580" cy="15" r="10"/><circle cx="620" cy="15" r="10"/><circle cx="660" cy="15" r="10"/><circle cx="700" cy="15" r="10"/><circle cx="740" cy="15" r="10"/><circle cx="780" cy="15" r="10"/><circle cx="820" cy="15" r="10"/><circle cx="860" cy="15" r="10"/><circle cx="900" cy="15" r="10"/><circle cx="940" cy="15" r="10"/><circle cx="980" cy="15" r="10"/><circle cx="1020" cy="15" r="10"/><circle cx="1060" cy="15" r="10"/><circle cx="1100" cy="15" r="10"/><circle cx="1140" cy="15" r="10"/><circle cx="1180" cy="15" r="10"/><circle cx="1220" cy="15" r="10"/><circle cx="1260" cy="15" r="10"/><circle cx="1300" cy="15" r="10"/><circle cx="1340" cy="15" r="10"/><circle cx="1380" cy="15" r="10"/><circle cx="1420" cy="15" r="10"/>
+          </svg>
+        </div>
+      </section>
+
+      <!-- SECTION 2: O MNIE -->
+      <section id="omnie" class="bg-texture-cream">
+        <div class="omnie-blob soft-blob"></div>
+
+        <div class="omnie-grid">
+          <!-- Left Column: Text & Features -->
+          <div class="omnie-text fade-up" id="omnie-text-block">
+            <div class="section-label-row">
+              <!-- Lucide Sparkles Icon -->
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#d68a76" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/>
+                <path d="M5 3v4"/>
+                <path d="M19 17v4"/>
+                <path d="M3 5h4"/>
+                <path d="M17 19h4"/>
+              </svg>
+              <span class="section-label">O MNIE</span>
+            </div>
+
+            <h2 class="section-h2">Każda praca powstaje z miłości do rzemiosła</h2>
+
+            <p>
+              Nazywam się Marzanna i od lat z pasją tworzę ręcznie robione prace szydełkowe. Mieszkam w Radomsku, w województwie łódzkim, gdzie w spokojnym tempie powstają moje projekty — od drobnych ozdób po większe, bardziej rozbudowane realizacje.
+            </p>
+
+            <p>
+              Szydełkowanie to dla mnie nie tylko rzemiosło, ale prawdziwa pasja — każdy motyw, każdy kolor włókna i każdy ścieg dobieram z uwagą, by końcowy efekt był wyjątkowy i pełen ciepła.
+            </p>
+
+            <div data-stagger style="margin-top: 30px;">
+              <!-- Feature Row 1 -->
+              <div class="feature-row stagger-item" id="feature-row-1">
+                <div class="feature-icon-circle">
+                  <!-- Lucide Scissors Icon -->
+                  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fdf9f4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="6" cy="6" r="3"/>
+                    <path d="M8.12 8.12 12 12"/>
+                    <path d="M20 4 8.12 15.88"/>
+                    <circle cx="6" cy="18" r="3"/>
+                    <path d="M14.8 14.8 20 20"/>
+                  </svg>
+                </div>
+                <div>
+                  <span class="feature-headline">Ręczna robota</span>
+                  <span class="feature-body">Każdy element wykonuję w całości ręcznie, bez pośpiechu i bez kompromisów w jakości.</span>
+                </div>
+              </div>
+
+              <!-- Feature Row 2 -->
+              <div class="feature-row stagger-item" id="feature-row-2">
+                <div class="feature-icon-circle">
+                  <!-- Lucide Heart Icon -->
+                  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fdf9f4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+                  </svg>
+                </div>
+                <div>
+                  <span class="feature-headline">Pasja w każdym detalu</span>
+                  <span class="feature-body">Dobieram kolory i wzory z uwagą, tak by każda praca miała swój własny charakter.</span>
+                </div>
+              </div>
+
+              <!-- Feature Row 3 -->
+              <div class="feature-row stagger-item" id="feature-row-3">
+                <div class="feature-icon-circle">
+                  <!-- Lucide Palette Icon -->
+                  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fdf9f4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/>
+                    <circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/>
+                    <circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/>
+                    <circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/>
+                    <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/>
+                  </svg>
+                </div>
+                <div>
+                  <span class="feature-headline">Prace na zamówienie</span>
+                  <span class="feature-body">Tworzę również projekty indywidualne, dopasowane do pomysłu i potrzeb zamawiającego.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Visual Photo Card -->
+          <div class="omnie-visual fade-up" id="omnie-visual-block">
+            <div class="omnie-photo-frame">
+              <img src="https://i.ibb.co/fdRzbBj1/571143900-1322418226249040-4901059860418375620-n.jpg" alt="Rękodzieło szydełkowe Marzanny — detal pracy" loading="lazy" />
+            </div>
+            <div class="omnie-caption-card" id="omnie-caption-badge">
+              <span class="caption-name">Marzanna</span>
+              <span class="caption-loc">Radomsko, woj. łódzkie</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section Divider SVG -->
+        <div style="margin-top: 72px;">
+          <svg viewBox="0 0 1440 30" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" style="width:100%;height:24px;display:block" fill="none" stroke="#d68a76" stroke-width="1.4">
+            <circle cx="20" cy="15" r="8"/><circle cx="60" cy="15" r="8"/><circle cx="100" cy="15" r="8"/><circle cx="140" cy="15" r="8"/><circle cx="180" cy="15" r="8"/><circle cx="220" cy="15" r="8"/><circle cx="260" cy="15" r="8"/><circle cx="300" cy="15" r="8"/><circle cx="340" cy="15" r="8"/><circle cx="380" cy="15" r="8"/><circle cx="420" cy="15" r="8"/><circle cx="460" cy="15" r="8"/><circle cx="500" cy="15" r="8"/><circle cx="540" cy="15" r="8"/><circle cx="580" cy="15" r="8"/><circle cx="620" cy="15" r="8"/><circle cx="660" cy="15" r="8"/><circle cx="700" cy="15" r="8"/><circle cx="740" cy="15" r="8"/><circle cx="780" cy="15" r="8"/><circle cx="820" cy="15" r="8"/><circle cx="860" cy="15" r="8"/><circle cx="900" cy="15" r="8"/><circle cx="940" cy="15" r="8"/><circle cx="980" cy="15" r="8"/><circle cx="1020" cy="15" r="8"/><circle cx="1060" cy="15" r="8"/><circle cx="1100" cy="15" r="8"/><circle cx="1140" cy="15" r="8"/><circle cx="1180" cy="15" r="8"/><circle cx="1220" cy="15" r="8"/><circle cx="1260" cy="15" r="8"/><circle cx="1300" cy="15" r="8"/><circle cx="1340" cy="15" r="8"/><circle cx="1380" cy="15" r="8"/><circle cx="1420" cy="15" r="8"/>
+          </svg>
+        </div>
+      </section>
+
+      <!-- SECTION 3: MOJE PRACE -->
+      <section id="prace" class="bg-texture-blush">
+        <div class="fade-up">
+          <div class="section-label-row centered">
+            <!-- Lucide Sparkles Icon -->
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#d68a76" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/>
+              <path d="M5 3v4"/>
+              <path d="M19 17v4"/>
+              <path d="M3 5h4"/>
+              <path d="M17 19h4"/>
+            </svg>
+            <span class="section-label">MOJE PRACE</span>
+          </div>
+
+          <h2 class="section-h2 centered">Co tworzę</h2>
+
+          <p class="section-subtext centered">
+            Każda praca powstaje ręcznie, z dbałością o każdy detal i z materiałów najwyższej jakości.
+          </p>
+        </div>
+
+        <!-- Craft Category Cards -->
+        <div class="craft-cards-grid" data-stagger>
+          <!-- Card 1: Dodatki i Ozdoby -->
+          <div class="craft-card stagger-item" id="craft-card-1">
+            <!-- Lucide Gem Icon -->
+            <svg class="craft-icon" xmlns="http://www.w3.org/2000/svg" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 3h12l4 6-10 13L2 9Z"/>
+              <path d="M11 3 8 9l4 13 4-13-3-6"/>
+              <path d="M2 9h20"/>
+            </svg>
+            <span class="craft-card-headline">Dodatki i Ozdoby</span>
+            <p class="craft-card-body">Broszki, zawieszki, ozdoby domowe i drobne dodatki tworzone ręcznie szydełkiem.</p>
+          </div>
+
+          <!-- Card 2: Odzież i Akcesoria -->
+          <div class="craft-card stagger-item" id="craft-card-2">
+            <!-- Lucide Shirt Icon -->
+            <svg class="craft-icon" xmlns="http://www.w3.org/2000/svg" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/>
+            </svg>
+            <span class="craft-card-headline">Odzież i Akcesoria</span>
+            <p class="craft-card-body">Czapki, szaliki, chusty i inne akcesoria szydełkowe na każdą porę roku.</p>
+          </div>
+
+          <!-- Card 3: Dekoracje Domowe -->
+          <div class="craft-card stagger-item" id="craft-card-3">
+            <!-- Lucide Home Icon -->
+            <svg class="craft-icon" xmlns="http://www.w3.org/2000/svg" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+              <polyline points="9 22 9 12 15 12 15 22"/>
+            </svg>
+            <span class="craft-card-headline">Dekoracje Domowe</span>
+            <p class="craft-card-body">Serwetki, makatki i dekoracyjne elementy wnętrz wykonane z pasją i cierpliwością.</p>
+          </div>
+
+          <!-- Card 4: Projekty Indywidualne -->
+          <div class="craft-card stagger-item" id="craft-card-4">
+            <!-- Lucide Palette Icon -->
+            <svg class="craft-icon" xmlns="http://www.w3.org/2000/svg" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/>
+              <circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/>
+              <circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/>
+              <circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/>
+              <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/>
+            </svg>
+            <span class="craft-card-headline">Projekty Indywidualne</span>
+            <p class="craft-card-body">Realizacje na zamówienie — dopasowane kolorystycznie i wzorniczo do Twoich potrzeb.</p>
+          </div>
+        </div>
+
+        <p class="craft-bottom-note fade-up">
+          Każdy projekt to osobna historia — zobacz więcej w galerii poniżej.
+        </p>
+
+        <!-- Section Divider SVG -->
+        <div style="margin-top: 72px;">
+          <svg viewBox="0 0 1440 30" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" style="width:100%;height:24px;display:block" fill="none" stroke="#d68a76" stroke-width="1.4">
+            <circle cx="20" cy="15" r="8"/><circle cx="60" cy="15" r="8"/><circle cx="100" cy="15" r="8"/><circle cx="140" cy="15" r="8"/><circle cx="180" cy="15" r="8"/><circle cx="220" cy="15" r="8"/><circle cx="260" cy="15" r="8"/><circle cx="300" cy="15" r="8"/><circle cx="340" cy="15" r="8"/><circle cx="380" cy="15" r="8"/><circle cx="420" cy="15" r="8"/><circle cx="460" cy="15" r="8"/><circle cx="500" cy="15" r="8"/><circle cx="540" cy="15" r="8"/><circle cx="580" cy="15" r="8"/><circle cx="620" cy="15" r="8"/><circle cx="660" cy="15" r="8"/><circle cx="700" cy="15" r="8"/><circle cx="740" cy="15" r="8"/><circle cx="780" cy="15" r="8"/><circle cx="820" cy="15" r="8"/><circle cx="860" cy="15" r="8"/><circle cx="900" cy="15" r="8"/><circle cx="940" cy="15" r="8"/><circle cx="980" cy="15" r="8"/><circle cx="1020" cy="15" r="8"/><circle cx="1060" cy="15" r="8"/><circle cx="1100" cy="15" r="8"/><circle cx="1140" cy="15" r="8"/><circle cx="1180" cy="15" r="8"/><circle cx="1220" cy="15" r="8"/><circle cx="1260" cy="15" r="8"/><circle cx="1300" cy="15" r="8"/><circle cx="1340" cy="15" r="8"/><circle cx="1380" cy="15" r="8"/><circle cx="1420" cy="15" r="8"/>
+          </svg>
+        </div>
+      </section>
+
+      <!-- SECTION 4: GALERIA -->
+      <section id="galeria" class="bg-texture-cream">
+        <div class="gallery-container">
+          <div class="fade-up">
+            <div class="section-label-row centered">
+              <!-- Lucide Sparkles Icon -->
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#d68a76" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/>
+                <path d="M5 3v4"/>
+                <path d="M19 17v4"/>
+                <path d="M3 5h4"/>
+                <path d="M17 19h4"/>
+              </svg>
+              <span class="section-label">GALERIA</span>
+            </div>
+
+            <h2 class="section-h2 centered">Prace stworzone z pasją</h2>
+
+            <p class="section-subtext centered">
+              Zobacz wybrane realizacje — każda fotografia to osobny, ręcznie wykonany projekt.
+            </p>
+          </div>
+
+          <!-- All 16 Photos in CSS Grid -->
+          <div class="gallery-grid" data-stagger id="gallery-photo-grid">
+            <!-- Ph1 -->
+            <div class="gallery-item item-1 stagger-item" id="gallery-photo-1">
+              <img src="https://i.ibb.co/fdRzbBj1/571143900-1322418226249040-4901059860418375620-n.jpg" alt="Rękodzieło szydełkowe — realizacja 1" loading="lazy" />
+              <div class="gallery-item-overlay"></div>
+            </div>
+
+            <!-- Ph2 -->
+            <div class="gallery-item item-2 stagger-item" id="gallery-photo-2">
+              <img src="https://i.ibb.co/60MYQ0WJ/574322695-1322418372915692-752461977092120177-n.jpg" alt="Rękodzieło szydełkowe — realizacja 2" loading="lazy" />
+              <div class="gallery-item-overlay"></div>
+            </div>
+
+            <!-- Ph3 -->
+            <div class="gallery-item item-3 stagger-item" id="gallery-photo-3">
+              <img src="https://i.ibb.co/0pJ4czJ8/644901317-1422925076198354-1589008840567526344-n.jpg" alt="Rękodzieło szydełkowe — realizacja 3" loading="lazy" />
+              <div class="gallery-item-overlay"></div>
+            </div>
+
+            <!-- Ph4 -->
+            <div class="gallery-item item-4 stagger-item" id="gallery-photo-4">
+              <img src="https://i.ibb.co/390bn7WF/644849588-1422925682864960-4044463700838223944-n.jpg" alt="Rękodzieło szydełkowe — realizacja 4" loading="lazy" />
+              <div class="gallery-item-overlay"></div>
+            </div>
+
+            <!-- Ph5 -->
+            <div class="gallery-item item-5 stagger-item" id="gallery-photo-5">
+              <img src="https://i.ibb.co/vCYLYX6T/644675129-1422925769531618-9202215689658768342-n.jpg" alt="Rękodzieło szydełkowe — realizacja 5" loading="lazy" />
+              <div class="gallery-item-overlay"></div>
+            </div>
+
+            <!-- Ph6 -->
+            <div class="gallery-item item-6 stagger-item" id="gallery-photo-6">
+              <img src="https://i.ibb.co/d09sF0jQ/644925885-1422926232864905-8450081582675192348-n.jpg" alt="Rękodzieło szydełkowe — realizacja 6" loading="lazy" />
+              <div class="gallery-item-overlay"></div>
+            </div>
+
+            <!-- Ph7 -->
+            <div class="gallery-item item-7 stagger-item" id="gallery-photo-7">
+              <img src="https://i.ibb.co/VWWbrKYx/648846837-1427139195776942-7273515425192040832-n.jpg" alt="Rękodzieło szydełkowe — realizacja 7" loading="lazy" />
+              <div class="gallery-item-overlay"></div>
+            </div>
+
+            <!-- Ph8 -->
+            <div class="gallery-item item-8 stagger-item" id="gallery-photo-8">
+              <img src="https://i.ibb.co/fGTGHm4v/648912703-1427139255776936-4149212335719221702-n.jpg" alt="Rękodzieło szydełkowe — realizacja 8" loading="lazy" />
+              <div class="gallery-item-overlay"></div>
+            </div>
+
+            <!-- Ph9 -->
+            <div class="gallery-item item-9 stagger-item" id="gallery-photo-9">
+              <img src="https://i.ibb.co/TDHMPwWB/649113320-1427139319110263-4026334715015071835-n.jpg" alt="Rękodzieło szydełkowe — realizacja 9" loading="lazy" />
+              <div class="gallery-item-overlay"></div>
+            </div>
+
+            <!-- Ph10 -->
+            <div class="gallery-item item-10 stagger-item" id="gallery-photo-10">
+              <img src="https://i.ibb.co/Txp2BWxm/649112525-1427139372443591-2270281785178126874-n.jpg" alt="Rękodzieło szydełkowe — realizacja 10" loading="lazy" />
+              <div class="gallery-item-overlay"></div>
+            </div>
+
+            <!-- Ph11 -->
+            <div class="gallery-item item-11 stagger-item" id="gallery-photo-11">
+              <img src="https://i.ibb.co/BHQ4X38c/653703042-1434824138341781-6162951123081121442-n.jpg" alt="Rękodzieło szydełkowe — realizacja 11" loading="lazy" />
+              <div class="gallery-item-overlay"></div>
+            </div>
+
+            <!-- Ph12 -->
+            <div class="gallery-item item-12 stagger-item" id="gallery-photo-12">
+              <img src="https://i.ibb.co/nsnGJhnN/653709467-1434824358341759-6133813742237679802-n.jpg" alt="Rękodzieło szydełkowe — realizacja 12" loading="lazy" />
+              <div class="gallery-item-overlay"></div>
+            </div>
+
+            <!-- Ph13 -->
+            <div class="gallery-item item-13 stagger-item" id="gallery-photo-13">
+              <img src="https://i.ibb.co/8Lc0xSPr/652349058-1434824975008364-6122864333490860896-n.jpg" alt="Rękodzieło szydełkowe — realizacja 13" loading="lazy" />
+              <div class="gallery-item-overlay"></div>
+            </div>
+
+            <!-- Ph14 -->
+            <div class="gallery-item item-14 stagger-item" id="gallery-photo-14">
+              <img src="https://i.ibb.co/ZRCN1rSJ/653700926-1434825088341686-1078605900404624274-n.jpg" alt="Rękodzieło szydełkowe — realizacja 14" loading="lazy" />
+              <div class="gallery-item-overlay"></div>
+            </div>
+
+            <!-- Ph15 -->
+            <div class="gallery-item item-15 stagger-item" id="gallery-photo-15">
+              <img src="https://i.ibb.co/rTdCpKL/653714175-1434825201675008-4068324551579612511-n.jpg" alt="Rękodzieło szydełkowe — realizacja 15" loading="lazy" />
+              <div class="gallery-item-overlay"></div>
+            </div>
+
+            <!-- Ph16 -->
+            <div class="gallery-item item-16 stagger-item" id="gallery-photo-16">
+              <img src="https://i.ibb.co/ZpRVm8b7/682076374-1465860008571527-6428923764160503851-n.jpg" alt="Rękodzieło szydełkowe — realizacja 16" loading="lazy" />
+              <div class="gallery-item-overlay"></div>
+            </div>
+          </div>
+
+          <div class="gallery-cta-wrap fade-up">
+            <a href="https://www.facebook.com/profile.php?id=100054426267296" target="_blank" rel="noopener noreferrer" class="btn-primary" id="gallery-fb-btn">
+              <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+              Zobacz więcej prac na Facebooku
+            </a>
+          </div>
+        </div>
+
+        <!-- Section Divider SVG -->
+        <div style="margin-top: 72px;">
+          <svg viewBox="0 0 1440 30" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" style="width:100%;height:24px;display:block" fill="none" stroke="#4a3527" stroke-width="1.4">
+            <circle cx="20" cy="15" r="8"/><circle cx="60" cy="15" r="8"/><circle cx="100" cy="15" r="8"/><circle cx="140" cy="15" r="8"/><circle cx="180" cy="15" r="8"/><circle cx="220" cy="15" r="8"/><circle cx="260" cy="15" r="8"/><circle cx="300" cy="15" r="8"/><circle cx="340" cy="15" r="8"/><circle cx="380" cy="15" r="8"/><circle cx="420" cy="15" r="8"/><circle cx="460" cy="15" r="8"/><circle cx="500" cy="15" r="8"/><circle cx="540" cy="15" r="8"/><circle cx="580" cy="15" r="8"/><circle cx="620" cy="15" r="8"/><circle cx="660" cy="15" r="8"/><circle cx="700" cy="15" r="8"/><circle cx="740" cy="15" r="8"/><circle cx="780" cy="15" r="8"/><circle cx="820" cy="15" r="8"/><circle cx="860" cy="15" r="8"/><circle cx="900" cy="15" r="8"/><circle cx="940" cy="15" r="8"/><circle cx="980" cy="15" r="8"/><circle cx="1020" cy="15" r="8"/><circle cx="1060" cy="15" r="8"/><circle cx="1100" cy="15" r="8"/><circle cx="1140" cy="15" r="8"/><circle cx="1180" cy="15" r="8"/><circle cx="1220" cy="15" r="8"/><circle cx="1260" cy="15" r="8"/><circle cx="1300" cy="15" r="8"/><circle cx="1340" cy="15" r="8"/><circle cx="1380" cy="15" r="8"/><circle cx="1420" cy="15" r="8"/>
+          </svg>
+        </div>
+      </section>
+
+      <!-- SECTION 5: PASJA I RZEMIOSŁO (Dark section) -->
+      <section id="pasja">
+        <div class="pasja-glow"></div>
+        <div class="pasja-blob soft-blob"></div>
+
+        <div class="pasja-content fade-up">
+          <!-- Lucide Heart Icon -->
+          <svg class="pasja-yarn-icon" xmlns="http://www.w3.org/2000/svg" width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#fdf9f4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+          </svg>
+
+          <h2 class="pasja-h2">Rzemiosło, które łączą pasja i cierpliwość</h2>
+
+          <p class="pasja-body">
+            Każda praca szydełkowa wymaga czasu, cierpliwości i uwagi dla najmniejszego detalu. To właśnie w tym powolnym procesie odnajduję największą radość tworzenia — i właśnie dlatego każdy projekt, który opuszcza moje ręce, jest wyjątkowy.
+          </p>
+
+          <a href="https://www.facebook.com/profile.php?id=100054426267296" target="_blank" rel="noopener noreferrer" class="btn-primary" id="pasja-fb-btn">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+            Napisz do mnie na Facebooku
+          </a>
+        </div>
+      </section>
+
+      <!-- SECTION 6: KONTAKT -->
+      <section id="kontakt" class="bg-texture-blush">
+        <div class="fade-up">
+          <div class="section-label-row centered">
+            <!-- Lucide Sparkles Icon -->
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#d68a76" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/>
+              <path d="M5 3v4"/>
+              <path d="M19 17v4"/>
+              <path d="M3 5h4"/>
+              <path d="M17 19h4"/>
+            </svg>
+            <span class="section-label">KONTAKT</span>
+          </div>
+
+          <h2 class="section-h2 centered">Skontaktuj się ze mną</h2>
+        </div>
+
+        <div class="contact-card fade-up" id="contact-info-card">
+          <img src="https://i.ibb.co/B2KT8bwy/294700670-545433563947514-2584105236814217255-n.jpg" alt="Awatary Szydełkowanie z Pasją Marzanny" class="contact-avatar" />
+
+          <span class="contact-name">Szydełkowanie z Pasją</span>
+          <span class="contact-signature">Marzanny</span>
+          <span class="contact-location">Radomsko, województwo łódzkie</span>
+
+          <!-- Chain-stitch loop SVG ornament (small) -->
+          <svg width="80" height="14" viewBox="0 0 80 14" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#d68a76" stroke-width="1.4" style="margin: 0 auto 18px auto; display: block;">
+            <circle cx="8" cy="7" r="5"/><circle cx="22" cy="7" r="5"/><circle cx="36" cy="7" r="5"/><circle cx="50" cy="7" r="5"/><circle cx="64" cy="7" r="5"/><circle cx="72" cy="7" r="5"/>
+          </svg>
+
+          <p class="contact-desc">
+            Wszystkie zapytania, zamówienia indywidualne i wiadomości przyjmuję przez Facebooka — to najszybszy sposób, by się ze mną skontaktować.
+          </p>
+
+          <!-- Chain-stitch loop SVG ornament (small) -->
+          <svg width="80" height="14" viewBox="0 0 80 14" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#d68a76" stroke-width="1.4" style="margin: 18px auto; display: block;">
+            <circle cx="8" cy="7" r="5"/><circle cx="22" cy="7" r="5"/><circle cx="36" cy="7" r="5"/><circle cx="50" cy="7" r="5"/><circle cx="64" cy="7" r="5"/><circle cx="72" cy="7" r="5"/>
+          </svg>
+
+          <div style="margin-top: 24px;">
+            <a href="https://www.facebook.com/profile.php?id=100054426267296" target="_blank" rel="noopener noreferrer" class="btn-dark" id="contact-fb-btn">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+              Szydełkowanie z Pasją Marzanny na Facebooku
+            </a>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer id="footer">
+      <!-- Full-width chain-stitch SVG divider at top of footer -->
+      <svg viewBox="0 0 1440 30" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" style="width:100%;height:26px;display:block" fill="none" stroke="#faf3e8" stroke-width="1.5">
+        <circle cx="20" cy="15" r="9"/><circle cx="60" cy="15" r="9"/><circle cx="100" cy="15" r="9"/><circle cx="140" cy="15" r="9"/><circle cx="180" cy="15" r="9"/><circle cx="220" cy="15" r="9"/><circle cx="260" cy="15" r="9"/><circle cx="300" cy="15" r="9"/><circle cx="340" cy="15" r="9"/><circle cx="380" cy="15" r="9"/><circle cx="420" cy="15" r="9"/><circle cx="460" cy="15" r="9"/><circle cx="500" cy="15" r="9"/><circle cx="540" cy="15" r="9"/><circle cx="580" cy="15" r="9"/><circle cx="620" cy="15" r="9"/><circle cx="660" cy="15" r="9"/><circle cx="700" cy="15" r="9"/><circle cx="740" cy="15" r="9"/><circle cx="780" cy="15" r="9"/><circle cx="820" cy="15" r="9"/><circle cx="860" cy="15" r="9"/><circle cx="900" cy="15" r="9"/><circle cx="940" cy="15" r="9"/><circle cx="980" cy="15" r="9"/><circle cx="1020" cy="15" r="9"/><circle cx="1060" cy="15" r="9"/><circle cx="1100" cy="15" r="9"/><circle cx="1140" cy="15" r="9"/><circle cx="1180" cy="15" r="9"/><circle cx="1220" cy="15" r="9"/><circle cx="1260" cy="15" r="9"/><circle cx="1300" cy="15" r="9"/><circle cx="1340" cy="15" r="9"/><circle cx="1380" cy="15" r="9"/><circle cx="1420" cy="15" r="9"/>
+      </svg>
+
+      <div class="footer-main">
+        <!-- Left Column: Brand & Location -->
+        <div id="footer-col-left">
+          <img src="https://i.ibb.co/B2KT8bwy/294700670-545433563947514-2584105236814217255-n.jpg" alt="Logo Szydełkowanie z Pasją" class="footer-avatar" />
+          <span class="footer-brand-title">Szydełkowanie z Pasją</span>
+          <span class="footer-signature">Marzanny</span>
+          <span class="footer-loc">Radomsko, woj. łódzkie</span>
+        </div>
+
+        <!-- Right Column: Social & Info -->
+        <div id="footer-col-right">
+          <span class="footer-label">ZNAJDŹ MNIE</span>
+          <a href="https://www.facebook.com/profile.php?id=100054426267296" target="_blank" rel="noopener noreferrer" class="footer-fb-link" id="footer-fb-link">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+            Facebook
+          </a>
+          <span class="footer-note">
+            Wszelkie zapytania proszę kierować poprzez wiadomość na Facebooku.
+          </span>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span class="footer-copy">© 2026 Szydełkowanie z Pasją Marzanny — Radomsko</span>
+        <span class="footer-motto">Każdy ścieg ma znaczenie.</span>
+      </div>
+    </footer>
+
+    <!-- VANILLA JAVASCRIPT -->
+    <script>
+      (function() {
+        // IntersectionObserver for single elements fade-up
+        var observer = new IntersectionObserver(function(entries) {
+          entries.forEach(function(entry) {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          });
+        }, { threshold: 0.12 });
+
+        document.querySelectorAll('.fade-up').forEach(function(el) {
+          observer.observe(el);
+        });
+
+        // IntersectionObserver for staggered item containers
+        var staggerObserver = new IntersectionObserver(function(entries) {
+          entries.forEach(function(entry) {
+            if (!entry.isIntersecting) return;
+            var items = entry.target.querySelectorAll('.stagger-item');
+            items.forEach(function(item, index) {
+              item.style.transitionDelay = (index * 0.09) + 's';
+              item.classList.add('is-visible');
+            });
+            staggerObserver.unobserve(entry.target);
+          });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('[data-stagger]').forEach(function(el) {
+          staggerObserver.observe(el);
+        });
+
+        // Navbar shadow on scroll
+        var navbar = document.querySelector('nav');
+        if (navbar) {
+          window.addEventListener('scroll', function() {
+            navbar.style.boxShadow = window.scrollY > 40 ? '0 2px 16px rgba(74,53,39,0.1)' : 'none';
+          }, { passive: true });
+        }
+
+        // Mobile hamburger toggle with animated open/close
+        var hamburger = document.querySelector('.hamburger');
+        var mobileMenu = document.querySelector('.mobile-menu');
+        var closeBtn = document.querySelector('.mobile-close');
+
+        function openMobileMenu() {
+          if (!mobileMenu) return;
+          mobileMenu.classList.add('is-open');
+          document.body.style.overflow = 'hidden';
+        }
+
+        function closeMobileMenu() {
+          if (!mobileMenu) return;
+          mobileMenu.classList.remove('is-open');
+          document.body.style.overflow = '';
+        }
+
+        if (hamburger) {
+          hamburger.addEventListener('click', openMobileMenu);
+        }
+        if (closeBtn) {
+          closeBtn.addEventListener('click', closeMobileMenu);
+        }
+
+        // Smooth scroll for all internal anchor links & close mobile menu
+        document.querySelectorAll('a[href^="#"]').forEach(function(link) {
+          link.addEventListener('click', function(e) {
+            var href = link.getAttribute('href');
+            if (href === '#' || !href) return;
+            var target = document.querySelector(href);
+            if (target) {
+              e.preventDefault();
+              closeMobileMenu();
+              target.scrollIntoView({ behavior: 'smooth' });
+            }
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,6 @@
+{
+  "name": "Szydełkowanie z Pasją Marzanny",
+  "description": "Rękodzieło szydełkowe Marzanny z Radomska — ręcznie wykonane dodatki, ozdoby i unikalne projekty na zamówienie.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
